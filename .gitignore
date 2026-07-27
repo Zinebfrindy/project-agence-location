@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets — never commit)
+.env
+.env.local
+.env.production
+
+# Build outputs
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/

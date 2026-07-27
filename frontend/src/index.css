@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  .input-field {
+    @apply w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-slate-200 p-6;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   PRINT STYLES — window.print() support
+   ═══════════════════════════════════════════════ */
+@media print {
+  /* Reset scrolling and sizing restrictions to allow multi-page printing */
+  html, body, #root, .min-h-screen, .h-screen, .overflow-auto, .overflow-y-auto, .overflow-hidden {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Override flex behaviors to ensure content flows naturally downwards */
+  .flex, .flex-col, .flex-1 {
+    display: block !important;
+    flex: none !important;
+  }
+
+  /* CRITICAL: Must be placed AFTER .flex overrides to win the cascade */
+  .no-print, .no-print * { display: none !important; }
+
+  /* Show the print wrapper elements */
+  .print-wrapper { display: block !important; }
+  .print-header  { display: block !important; }
+
+  /* Page reset */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-sizing: border-box;
+  }
+  body {
+    font-size: 12px;
+    color: #000 !important;
+    background: #fff !important;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* Print header */
+  .print-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1e3a5f;
+  }
+  .print-header h1 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1e3a5f !important;
+    margin: 0 0 4px;
+  }
+  .print-header p {
+    font-size: 13px;
+    color: #555 !important;
+    margin: 2px 0;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+  thead th {
+    background-color: #e8edf4 !important;
+    color: #1e3a5f !important;
+    padding: 7px 10px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #b0bec5;
+    border-bottom: 2px solid #1e3a5f;
+  }
+  tbody td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: left;
+    font-size: 11px;
+    color: #000 !important;
+    background: transparent !important;
+  }
+  tbody tr:nth-child(even) td {
+    background-color: #f5f5f5 !important;
+  }
+  tbody tr:last-child td { border-bottom: 2px solid #1e3a5f; }
+
+  /* Facture print page (standalone — no sidebar) */
+  .facture-print {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    display: block !important;
+    font-size: 12px;
+  }
+}

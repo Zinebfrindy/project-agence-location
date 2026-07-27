@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus AI | Theme Switcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#030305;--text:#f8fafc;--muted:#94a3b8;--accent1:#8b5cf6;--accent2:#06b6d4;--accent3:#ec4899;--card:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.07);--radius:16px;--font-display:'Syne',sans-serif;--font-body:'Inter',sans-serif}
+[data-theme="minimal"]{--bg:#ffffff;--text:#0f172a;--muted:#64748b;--accent1:#0f172a;--accent2:#334155;--accent3:#6366f1;--card:#ffffff;--border:#e2e8f0}
+[data-theme="glass"]{--bg:#0f172a;--text:#ffffff;--muted:#cbd5e1;--accent1:#f43f5e;--accent2:#8b5cf6;--accent3:#3b82f6;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.12)}
+[data-theme="brutal"]{--bg:#f4f4f0;--text:#000000;--muted:#000;--accent1:#2563eb;--accent2:#ff0055;--accent3:#000;--card:#fff;--border:#000;--radius:0px;--font-display:'Space Mono',monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);transition:background 0.7s ease,color 0.7s ease;min-height:100vh;overflow-x:hidden}
+[data-theme="neon"] body,[data-theme="glass"] body{background-image:radial-gradient(ellipse at 20% 50%,rgba(139,92,246,0.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,0.1) 0%,transparent 50%)}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:floatOrb 20s infinite alternate ease-in-out}
+.orb1{width:50vw;height:50vw;top:-10%;left:-10%;background:radial-gradient(circle,var(--accent1) 0%,transparent 70%);opacity:0.25;animation-delay:0s}
+.orb2{width:60vw;height:60vw;bottom:-10%;right:-10%;background:radial-gradient(circle,var(--accent2) 0%,transparent 70%);opacity:0.2;animation-delay:-7s;animation-direction:alternate-reverse}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(5%,8%) scale(1.1)}}
+[data-theme="minimal"] .orbs,[data-theme="brutal"] .orbs{opacity:0.04}
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(3,3,5,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.5s ease}
+[data-theme="minimal"] .navbar{background:rgba(255,255,255,0.9);border-bottom-color:#e2e8f0}
+[data-theme="brutal"] .navbar{background:#f4f4f0;border-bottom:4px solid #000;backdrop-filter:none}
+.logo{font-family:var(--font-display);font-size:1.4rem;font-weight:900;letter-spacing:-0.03em;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="minimal"] .logo,[data-theme="brutal"] .logo{-webkit-text-fill-color:var(--text);background:none}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color 0.3s}
+.nav-links a:hover{color:var(--text)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--card);border:1px solid var(--border);padding:0.5rem 1.25rem;border-radius:9999px;font-size:0.8rem;font-weight:600;margin-bottom:2rem;backdrop-filter:blur(10px)}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,7vw,6rem);letter-spacing:-0.04em;line-height:1.05;max-width:900px;margin-bottom:1.5rem}
+.grad{background:linear-gradient(135deg,var(--accent1),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="minimal"] .grad,[data-theme="brutal"] .grad{-webkit-text-fill-color:var(--accent1);background:none}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:600px;margin-bottom:3rem}
+.btn-row{display:flex;gap:1rem;justify-content:center;margin-bottom:5rem}
+.btn{padding:0.9rem 2rem;border-radius:9999px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s ease;text-decoration:none;border:none;font-family:var(--font-body)}
+[data-theme="brutal"] .btn{border-radius:0;border:3px solid #000}
+.btn-prim{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#fff;box-shadow:0 4px 20px rgba(139,92,246,0.3)}
+[data-theme="minimal"] .btn-prim{background:#0f172a;box-shadow:0 4px 15px rgba(0,0,0,0.15)}
+[data-theme="brutal"] .btn-prim{background:#ffd500;color:#000;box-shadow:6px 6px 0 #000}
+.btn-prim:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 30px rgba(139,92,246,0.5)}
+.btn-sec{background:var(--card);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(10px)}
+.btn-sec:hover{transform:translateY(-2px);border-color:var(--accent1)}
+.mockup{width:100%;max-width:800px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(20px);text-align:left;overflow:hidden;transform:perspective(1000px) rotateX(3deg);transition:all 0.5s ease}
+.mockup:hover{transform:perspective(1000px) rotateX(0deg) translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,0.4),0 0 0 1px var(--accent1)44}
+[data-theme="brutal"] .mockup{border:4px solid #000;transform:none;box-shadow:10px 10px 0 #000}
+.mhd{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;gap:0.5rem;background:rgba(0,0,0,0.15)}
+.dot{width:12px;height:12px;border-radius:50%}
+.mbody{padding:1.5rem;font-family:'Space Mono',monospace;font-size:0.9rem;line-height:1.8;overflow-x:auto}
+.kw{color:var(--accent1)}.st{color:var(--accent2)}.fn{color:var(--accent3)}
+[data-theme="minimal"] .kw{color:#7c3aed}[data-theme="minimal"] .st{color:#0369a1}[data-theme="minimal"] .fn{color:#be185d}
+section{padding:6rem 2rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.sec-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.03em;margin-bottom:1rem}
+.sec-sub{color:var(--muted);font-size:1.1rem;margin-bottom:4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem 2rem;backdrop-filter:blur(16px);transition:all 0.4s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);border-color:var(--accent1)44;box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+[data-theme="minimal"] .card{box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+[data-theme="brutal"] .card{border:3px solid #000;box-shadow:none}
+[data-theme="brutal"] .card:hover{transform:translate(-5px,-5px);box-shadow:8px 8px 0 #000}
+.card-icon{width:56px;height:56px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.5rem;transition:all 0.4s ease}
+.card:hover .card-icon{transform:scale(1.1) rotate(5deg)}
+.ic1{background:linear-gradient(135deg,#4f9eff,#1d4ed8);box-shadow:0 0 20px rgba(79,158,255,0.4)}
+.ic2{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 0 20px rgba(139,92,246,0.4)}
+.ic3{background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 0 20px rgba(16,185,129,0.4)}
+[data-theme="minimal"] .ic1,[data-theme="minimal"] .ic2,[data-theme="minimal"] .ic3{background:#0f172a;box-shadow:none}
+[data-theme="brutal"] .ic1,[data-theme="brutal"] .ic2,[data-theme="brutal"] .ic3{background:#ffd500;box-shadow:none;border:2px solid #000}
+.card h3{font-family:var(--font-display);font-size:1.3rem;margin-bottom:0.75rem}
+.card p{color:var(--muted);font-size:0.95rem;line-height:1.6}
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 2rem;position:relative;z-index:1}
+[data-theme="brutal"] .stats-bar{border-width:4px}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;gap:5rem;align-items:center}
+blockquote{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.35;margin-bottom:2rem}
+.quote-mark{color:var(--accent2);font-size:3rem;line-height:0.5;margin-bottom:1.5rem;display:block}
+.author-pill{display:flex;align-items:center;gap:1rem}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.author-pill strong{display:block;font-weight:700}
+.author-pill span{color:var(--muted);font-size:0.85rem}
+.stats-nums{display:grid;gap:2.5rem}
+.sn{border-left:2px solid var(--border);padding-left:1.5rem;transition:border-color 0.3s}
+.sn:hover{border-color:var(--accent2)}
+.sn .num{font-family:var(--font-display);font-size:clamp(2.5rem,4vw,4rem);font-weight:900;line-height:1;background:linear-gradient(135deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="minimal"] .sn .num,[data-theme="brutal"] .sn .num{-webkit-text-fill-color:var(--accent1);background:none}
+.sn .lbl{font-size:0.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.25rem}
+footer{border-top:1px solid var(--border);padding:4rem 2rem 2rem;position:relative;z-index:1}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand .logo{display:block;margin-bottom:1rem}
+.footer-brand p{color:var(--muted);font-size:0.95rem;max-width:280px}
+.footer-links h4{font-weight:700;margin-bottom:1.5rem;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.08em}
+.footer-links a{display:block;color:var(--muted);text-decoration:none;font-size:0.9rem;margin-bottom:0.75rem;transition:all 0.25s}
+.footer-links a:hover{color:var(--accent2);transform:translateX(4px)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;color:var(--muted);font-size:0.85rem}
+/* FAB */
+.fab{position:fixed;bottom:2rem;right:2rem;z-index:200}
+.fab-btn{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,0.4);transition:all 0.35s cubic-bezier(0.16,1,0.3,1);font-size:1.3rem}
+[data-theme="brutal"] .fab-btn{border-radius:0;border:3px solid #000;box-shadow:5px 5px 0 #000}
+.fab-btn:hover{transform:scale(1.1) rotate(20deg);border-color:var(--accent1)}
+.fab-menu{position:absolute;bottom:70px;right:0;background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);padding:0.5rem;display:flex;flex-direction:column;gap:0.25rem;opacity:0;visibility:hidden;transform:translateY(15px) scale(0.95);transform-origin:bottom right;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);min-width:160px;box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+[data-theme="brutal"] .fab-menu{border-radius:0;border:3px solid #000}
+.fab.open .fab-menu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.theme-btn{background:transparent;border:none;padding:0.65rem 1.25rem;border-radius:calc(var(--radius) - 4px);color:var(--muted);font-family:var(--font-body);font-weight:600;font-size:0.875rem;cursor:pointer;text-align:left;transition:all 0.2s;white-space:nowrap}
+.theme-btn:hover{background:rgba(255,255,255,0.06);color:var(--text)}
+.theme-btn.active{color:var(--accent2);background:rgba(6,182,212,0.1)}
+@media(max-width:768px){.nav-links{display:none}.stats-inner{grid-template-columns:1fr;gap:3rem}.footer-grid{grid-template-columns:1fr;gap:2.5rem}.hero h1{font-size:2.5rem}.btn-row{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+<nav class="navbar">
+  <div class="logo">Nexus AI</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#">Pricing</a>
+  </div>
+  <a href="#" class="btn btn-sec" style="padding:0.6rem 1.25rem;font-size:0.85rem">Log In</a>
+</nav>
+
+<header class="hero">
+  <div class="badge"><span class="badge-dot"></span>Version 2.0 — Now Live</div>
+  <h1>Automate your workflow<br>with <span class="grad">intelligent AI.</span></h1>
+  <p>Stop doing repetitive tasks. Nexus AI creates autonomous agents that connect your tools and do the heavy lifting.</p>
+  <div class="btn-row">
+    <a href="#" class="btn btn-prim">Start Building Free</a>
+    <a href="#" class="btn btn-sec">View Documentation</a>
+  </div>
+  <div class="mockup">
+    <div class="mhd">
+      <span class="dot" style="background:#ff5f56"></span>
+      <span class="dot" style="background:#ffbd2e"></span>
+      <span class="dot" style="background:#27c93f"></span>
+    </div>
+    <div class="mbody">
+      <div><span class="kw">import</span> { Agent } <span class="kw">from</span> <span class="st">'nexus-ai'</span>;</div>
+      <div>&nbsp;</div>
+      <div><span class="kw">const</span> agent = <span class="kw">new</span> <span class="fn">Agent</span>({</div>
+      <div>&nbsp;&nbsp;model: <span class="st">'nexus-omni'</span>,</div>
+      <div>&nbsp;&nbsp;tools: [<span class="st">'github'</span>, <span class="st">'slack'</span>]</div>
+      <div>});</div>
+      <div>&nbsp;</div>
+      <div><span class="kw">await</span> agent.<span class="fn">run</span>(<span class="st">'Resolve issue #402'</span>);</div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="sec-title">Built for <span class="grad">superhuman speed.</span></div>
+  <p class="sec-sub">Everything you need to scale your operations without scaling your headcount.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon ic1">⚡</div>
+      <h3>Lightning Execution</h3>
+      <p>Our distributed edge network ensures your workflows trigger instantly worldwide with zero latency.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon ic2">🔗</div>
+      <h3>Seamless Integrations</h3>
+      <p>Connect over 500+ apps out of the box with zero configuration or custom code required.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon ic3">🔒</div>
+      <h3>Enterprise Security</h3>
+      <p>SOC2 Type II certified. Your data is encrypted at rest and in transit on every request.</p>
+    </div>
+  </div>
+</section>
+
+<div id="testimonials" class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <span class="quote-mark">"</span>
+      <blockquote>Nexus AI completely changed how we ship. We replaced 4 full-time QA roles with a single autonomous agent. It's pure magic.</blockquote>
+      <div class="author-pill">
+        <div class="av">SD</div>
+        <div><strong>Sarah Drasner</strong><span>VP of Engineering, Acme Corp</span></div>
+      </div>
+    </div>
+    <div class="stats-nums">
+      <div class="sn"><div class="num">4M+</div><div class="lbl">Tasks Automated</div></div>
+      <div class="sn"><div class="num">99.9%</div><div class="lbl">Uptime SLA</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Nexus AI</span>
+        <p>The operating system for the future of work. Built for speed, security, and scale.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Integrations</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Nexus AI Inc. All rights reserved.</span>
+      <span style="color:#10b981">● All Systems Operational</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB Theme Switcher -->
+<div class="fab" id="fab">
+  <div class="fab-menu">
+    <button class="theme-btn" data-theme="minimal">☀️ Minimal</button>
+    <button class="theme-btn active" data-theme="neon">🌙 Dark Neon</button>
+    <button class="theme-btn" data-theme="glass">🔮 Glassmorphism</button>
+    <button class="theme-btn" data-theme="brutal">💥 Brutalist</button>
+  </div>
+  <button class="fab-btn" id="fabBtn" title="Switch Theme">🎨</button>
+</div>
+
+<script>
+const fab = document.getElementById('fab');
+const fabBtn = document.getElementById('fabBtn');
+const html = document.documentElement;
+const themeBtns = document.querySelectorAll('.theme-btn');
+
+// Load saved theme
+const saved = localStorage.getItem('nexus-theme') || 'neon';
+applyTheme(saved);
+
+// Toggle FAB open/close
+fabBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  fab.classList.toggle('open');
+});
+
+// Close on outside click
+document.addEventListener('click', () => fab.classList.remove('open'));
+fab.querySelector('.fab-menu').addEventListener('click', e => e.stopPropagation());
+
+// Theme switch
+themeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyTheme(btn.getAttribute('data-theme'));
+    fab.classList.remove('open');
+  });
+});
+
+function applyTheme(name) {
+  html.setAttribute('data-theme', name);
+  localStorage.setItem('nexus-theme', name);
+  themeBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-theme') === name));
+}
+</script>
+</body>
+</html>
